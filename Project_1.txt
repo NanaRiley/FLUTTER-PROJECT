@@ -1,0 +1,74 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(MaterialApp(home: StudentApp()));
+
+class StudentApp extends StatefulWidget {
+  @override
+  State<StudentApp> createState() => _StudentAppState();
+}
+
+class _StudentAppState extends State<StudentApp> {
+  int count = 0;
+  final email = TextEditingController();
+  final pass = TextEditingController();
+  final key = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Student Info Manager")),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Text("Name: Naomi\nCourse: CS\nUniversity: KNUST"),
+            ElevatedButton(
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text("Hello Naomi! Welcome")),
+                );
+              },
+              child: Text("Show Alert"),
+            ),
+            Text("Students: $count"),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(onPressed: () => setState(() => count++), icon: Icon(Icons.add)),
+                IconButton(onPressed: () => setState(() => count--), icon: Icon(Icons.remove)),
+              ],
+            ),
+            Image.network("https://picsum.photos/200", height: 100),
+            Form(
+              key: key,
+              child: Column(
+                children: [
+                  TextFormField(
+                    controller: email,
+                    decoration: InputDecoration(labelText: "Email"),
+                    validator: (v) => v!.contains("@") ? null : "Invalid Email",
+                  ),
+                  TextFormField(
+                    controller: pass,
+                    decoration: InputDecoration(labelText: "Password"),
+                    obscureText: true,
+                    validator: (v) => v!.length >= 6 ? null : "Min 6 chars",
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      if (key.currentState!.validate()) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text("Login Successful")),
+                        );
+                      }
+                    },
+                    child: Text("Login"),
+                  )
+                ],
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

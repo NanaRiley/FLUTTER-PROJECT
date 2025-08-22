@@ -1,0 +1,45 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(MaterialApp(home: Dashboard()));
+
+class Dashboard extends StatefulWidget {
+  @override
+  State<Dashboard> createState() => _DashboardState();
+}
+
+class _DashboardState extends State<Dashboard> {
+  int index = 0;
+  String category = "Science";
+  bool big = false;
+  final courses = ["Intro to CS", "Mobile Dev", "Data Structures"];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Dashboard")),
+      body: Column(
+        children: [
+          DropdownButton(
+            value: category,
+            items: ["Science", "Arts", "Tech"].map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+            onChanged: (v) => setState(() => category = v!),
+          ),
+          ElevatedButton(
+            onPressed: () => setState(() => big = !big),
+            child: Text("Enroll"),
+          ),
+          Expanded(child: ListView(children: courses.map((c) => ListTile(title: Text(c))).toList())),
+        ],
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: index,
+        onTap: (i) => setState(() => index = i),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.book), label: "Courses"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+        ],
+      ),
+    );
+  }
+}
